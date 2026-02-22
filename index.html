@@ -516,17 +516,35 @@ function filterItems(cat, btn) {
 }
 function shareItem(name) { window.open(`https://wa.me/?text=${encodeURIComponent('Check out ' + name + ' on BORSON Market!')}`); }
 
-// --- 6. SECURE WHATSAPP ORDER (HIDDEN NUMBER) ---
+// --- 6. SECURE WHATSAPP ORDER (PRO FORMAT) ---
 function sendOrder() {
-    const name = document.getElementById('cName').value, type = document.getElementById('cType').value;
-    const budget = document.getElementById('cBudget').value, details = document.getElementById('cDetails').value;
-    if(!name || !budget || !document.getElementById('agreeCheck').checked) return alert("Please fill all details and accept the terms!");
-
-    let msg = `*⚖️ BORSON MARKET ORDER*\n----------------------------------\n`;
-    if(isDiscountUnlocked) msg += `🔥 *18% DISCOUNT VERIFIED* (ID: #BRSN-99X)\n----------------------------------\n`;
-    msg += `👤 *Client:* ${name}\n💻 *Type:* ${type}\n💰 *Budget:* ${budget}₹\n📝 *Details:* ${details}`;
+    const name = document.getElementById('cName').value;
+    const type = document.getElementById('cType').value;
+    const budget = document.getElementById('cBudget').value;
+    const details = document.getElementById('cDetails').value;
     
-    // তোমার হোয়াটসঅ্যাপ নাম্বার এখানে লুকানো আছে
+    if(!name || !budget || !document.getElementById('agreeCheck').checked) {
+        return alert("Please fill all details and accept the terms!");
+    }
+
+    // তারিখ এবং সময় জেনারেট করা
+    const now = new Date();
+    const dateStr = now.toLocaleDateString();
+    const timeStr = now.toLocaleTimeString();
+    const orderID = "ORD-" + Math.floor(10000 + Math.random() * 90000);
+    let msg = `*⚖️ DIGITAL PURCHASE AGREEMENT*\n`;
+    msg += `----------------------------------\n`;
+    msg += `🆔 *Order ID:* ${orderID}\n`;
+    msg += `📅 *Date:* ${dateStr}\n`;
+    msg += `⏳ *Time:* ${timeStr}\n`;
+    msg += `👤 *Client:* ${name}\n`;
+    msg += `💻 *Type:* ${type}\n`;
+    msg += `💰 *Budget:* ${budget}₹\n`;
+    if(isDiscountUnlocked) msg += `🔥 *Discount:* 18% OFF VERIFIED (#BRSN-99X)\n`;
+    msg += `📝 *Details:* ${details}\n\n`;
+    msg += `*DECLARATION:*\n`;
+    msg += `I, ${name}, hereby confirm that I have read the terms. I agree that the payment is *NON-REFUNDABLE*. I am placing this order with full consent.\n\n`;
+    msg += `✅ *Status:* Digitally Signed & Agreed.`;
     const hiddenNumber = "918250712151"; 
     window.open(`https://wa.me/${hiddenNumber}?text=${encodeURIComponent(msg)}`, '_blank'); 
     closeModal('orderModal');
